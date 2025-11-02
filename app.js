@@ -1,7 +1,9 @@
 let itemInput = document.getElementById("itemInput");
 let addItembtn = document.getElementById("addItembtn");
 let shoppingList = document.getElementById("shoppingList");
-let cartList = document.getElementById("cartList")
+let cartList = document.getElementById("cartList");
+let cart = document.querySelector(".cart");
+let addListToCart = document.getElementById("addListToCart");
 
 function addItem() {
   let itemText = itemInput.value;
@@ -12,7 +14,7 @@ function addItem() {
   }
 
   let newProduct = document.createElement("li");
-  newProduct.innerHTML = `${itemText}   <button class="add-to-cart">Add to Cart</button> <button class="add-to-cart">Remove</button>`;
+  newProduct.innerHTML = `${itemText}   <button class="add-to-cart">Add to Cart</button> <button class="remove">Remove</button>`;
   shoppingList.appendChild(newProduct);
 
   itemInput.value = "";
@@ -27,6 +29,23 @@ itemInput.addEventListener("keydown", (event) => {
   }
 });
 
-shoppingList.addEventListener("click", () => {
-    
-})
+shoppingList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("remove")) {
+    let itemToRemove = event.target.parentElement;
+    shoppingList.removeChild(itemToRemove);
+  }
+
+  if (event.target.classList.contains("add-to-cart")) {
+    let itemToMove = event.target.parentElement;
+    cartList.appendChild(itemToMove);
+
+    event.target.remove();
+  }
+});
+
+cartList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("remove")) {
+    let itemToRemove = event.target.parentElement;
+    cartList.removeChild(itemToRemove);
+  }
+});
